@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>隱私權政策｜家裡東西放哪兒</title>
+  <style>
+    body { margin: 0; background: #fbf8f2; color: #28231e; font: 1rem/1.75 system-ui, sans-serif; }
+    main { max-width: 46rem; padding: 2rem 1.25rem 3rem; margin: auto; }
+    header { border-bottom: 2px solid #f3c29f; padding-bottom: 1rem; }
+    header p { margin: 0 0 .35rem; color: #86380c; font-weight: 700; }
+    h1, h2 { line-height: 1.3; }
+    h1 { margin: 0; font-size: clamp(2rem, 5vw, 2.75rem); }
+    nav { border-top: 1px solid #f3c29f; margin-top: 2rem; padding-top: 1rem; }
+    h2 { margin-top: 1.8rem; font-size: 1.25rem; }
+    a { color: #86380c; overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p>家裡東西放哪兒</p>
+      <h1>隱私權政策</h1>
+    </header>
+    <p>生效日期為 {{EFFECTIVE_DATE}}。App 的營運者為 {{OPERATOR_NAME}}。</p>
+
+    <h2>裝置上的清單與權限</h2>
+    <p>您輸入的物品名稱、位置、備註、期限、家庭成員資料和拍攝的照片，採本機優先（Local-First）方式管理，預設保存在裝置上，可離線建立與搜尋清單。App 會在您使用拍照或掃描收納箱 QR Code 時要求相機權限。您可在系統設定關閉相機權限並繼續手動建檔。</p>
+    <p>您可以為裝置上的成員設定 PIN。App 在裝置上保存用於驗證 PIN 的雜湊值。若啟用生物辨識，App 僅取得作業系統回傳的驗證結果。成員權限在 App 介面中生效，管理員可查看完整清單。若開啟本機到期提醒，通知預覽可能顯示品名、位置及期限。您可在系統設定調整預覽或關閉通知。</p>
+
+    <h2>您選擇匯出的備份</h2>
+    <p>管理員可透過系統分享面板匯出 JSON 清單快照，例如儲存至裝置檔案或 iCloud Drive。備份含物品資料、備註、收納箱與成員資料，可能含本機照片的路徑，但沒有照片檔、PIN 雜湊或生物辨識資料。選擇第三方儲存位置時，該服務會依其條款處理備份。有存取權的人可直接讀取檔案內容。</p>
+
+    <h2>開發測試中的 Google Drive 同步</h2>
+    <p>測試時，管理員可提供 Google OAuth 測試權杖，經 HTTPS 讓 App 在獲授權的一般 Google Drive 資料夾讀寫清單快照與照片，以測試雙向同步。測試權杖僅在 App 執行期間的記憶體中使用。資料夾名稱、識別碼與同步時間保存在裝置上。共用範圍由 Google Drive 的授權及資料夾分享設定決定，能存取該資料夾的人可能讀取快照與照片。</p>
+    <p>這項測試只使用匿名或合成資料。取得的 Google 使用者資料限用於您要求的同步，處理方式遵循 Google API Services User Data Policy 的 Limited Use 規定。您可從 Google 帳戶移除 App 授權，並在 Drive 管理共用權限、移除檔案及清空垃圾桶。撤銷權限會中止之後的存取，已下載或另行複製的資料需分別清除。<a href="https://developers.google.com/terms/api-services-user-data-policy">Google API 使用者資料政策</a>、<a href="https://myaccount.google.com/connections">Google 帳戶的第三方連結</a></p>
+
+    <h2>開發測試中的雲端 AI 辨識</h2>
+    <p>首次使用時，App 會在傳送前說明用途與接收方，並要求您按下「同意傳送並辨識這張照片」。之後只有您主動點選辨識時，App 才會透過 HTTPS 將當下選擇的單張照片交給 Cloudflare Workers，並轉送給 Google Gemini API 產生名稱、分類、包裝期限等欄位建議。辨識結果會填入表單供您檢查，儲存後成為本機物品資料。請只使用匿名或合成測試照片。</p>
+    <p>中繼程式在處理請求時暫時使用照片，程式本身不將照片或辨識結果寫入儲存或日誌。若測試專案連結有效的 Google Cloud 計費帳戶，Gemini API 適用付費服務資料條款。依該條款，Google 可為維護安全、防範濫用及履行法定義務而短期記錄輸入和回覆，並承諾避免將這些輸入和回覆用於改善產品。資料可能在 Cloudflare 與 Google 提供服務的地區處理，包含臺灣以外的地區。<a href="https://www.cloudflare.com/privacypolicy/">Cloudflare 隱私權政策</a>、<a href="https://ai.google.dev/gemini-api/terms">Gemini API 附加服務條款</a></p>
+    <p>您可在「設定 → 隱私與條款」撤回同意。撤回會停止後續傳送，已送出的請求仍依接收方的處理與保留機制處理。拒絕或撤回後仍可手動建檔及使用離線文字快填。</p>
+
+    <h2>保留、刪除與聯絡</h2>
+    <p>本機資料保留至您移除物品、清除 App 資料或刪除 App。為支援備份合併，移除物品後仍可能保留標記刪除的紀錄。要移除裝置上的全部 App 資料，請使用系統的清除資料或刪除 App 功能。您另外儲存的匯出檔、裝置備份或雲端副本需從各自的儲存位置移除。</p>
+    <p>使用本 App 無須向營運者註冊帳號。開發模式的方案切換只使用裝置上的測試權益。規劃中的終身買斷僅涵蓋所列本機功能。雲端 AI 規劃採訂閱制，須依前述程序同意並主動送出照片。若您要查詢、閱覽、複製、更正、要求停止處理或刪除營運者持有的個人資料，請透過下方信箱聯絡。我們將在確認身分與請求範圍後依適用法規處理。來信及回覆會用於處理您的請求，並依 {{SUPPORT_RETENTION}} 保留。</p>
+    <p>聯絡信箱 <a href="mailto:{{SUPPORT_EMAIL}}">{{SUPPORT_EMAIL}}</a></p>
+    <nav aria-label="相關頁面"><a href="terms.html">服務條款</a></nav>
+  </main>
+</body>
+</html>

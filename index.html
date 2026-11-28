@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>家裡東西放哪兒 — 零伺服器隱私居家收納 App</title>
+  <style>
+    :root {
+      --bg: #F7F5F0;
+      --surface: #FFFFFF;
+      --border: #E7E1D7;
+      --text: #22201E;
+      --muted: #6E675F;
+      --primary: #D96B38;
+      --primary-soft: #FDF0E9;
+      --primary-border: #F2CFB8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: 0 4px 16px rgba(34, 32, 30, 0.05);
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: #C25928;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 28px;
+    }
+    .subtitle {
+      margin: 0 auto 24px;
+      max-width: 560px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 24px;
+      text-align: left;
+    }
+    .card {
+      background: #FAF8F4;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .card h2 {
+      margin: 0 0 6px;
+      font-size: 16px;
+    }
+    .card p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .links {
+      margin-top: 28px;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    footer {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <div class="badge">Local-First・100% 居家隱私保護</div>
+      <h1>家裡東西放哪兒</h1>
+      <p class="subtitle">
+        拍一下就記住東西放哪裡！專為家庭與租屋族設計的跨平台居家收納 App，所有照片與資料預設僅存於您的裝置與自有雲端空間。
+      </p>
+
+      <div class="features">
+        <div class="card">
+          <h2>📸 拍照壓縮建檔</h2>
+          <p>一拍即記位置、分類與數量，支援離線包裝文字快填與秒速關鍵字搜尋。</p>
+        </div>
+        <div class="card">
+          <h2>🔒 家庭隱私隔離</h2>
+          <p>支援獨立 PIN 碼與 Face ID／指紋鎖，私人物品與家庭共用空間清楚區隔。</p>
+        </div>
+        <div class="card">
+          <h2>🏷️ QR 收納箱貼紙</h2>
+          <p>一鍵匯出高對比黑白 QR 貼紙，掃一下箱外立即列出箱內全部物品。</p>
+        </div>
+        <div class="card">
+          <h2>⏰ 到期本地提醒</h2>
+          <p>保存期限與保固到期前 7 天與當天由手機本機準時推播，零伺服器成本。</p>
+        </div>
+      </div>
+
+      <div class="links">
+        <a class="btn btn-primary" href="./privacy-policy.html">隱私權政策（Privacy Policy）</a>
+        <a class="btn btn-outline" href="./terms.html">服務條款（Terms of Use）</a>
+      </div>
+    </section>
+
+    <footer>
+      © 2026 家裡東西放哪兒（home-inventory-app）
+    </footer>
+  </main>
+</body>
+</html>
