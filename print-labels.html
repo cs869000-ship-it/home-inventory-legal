@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F7F5F0">
+  <title>年末大掃除免費工具：收納箱分類標籤 A4 列印產生器</title>
+  <meta name="description" content="免費編輯 8 款台灣家庭常用收納箱標籤，自訂名稱、房間與備註，一鍵列印 A4 剪下即貼。">
+  <link rel="canonical" href="https://cs869000-ship-it.github.io/home-inventory-legal/print-labels.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:site_name" content="家裡東西放哪兒">
+  <meta property="og:title" content="年末大掃除免費工具：收納箱分類標籤 A4 列印產生器">
+  <meta property="og:description" content="免費編輯 8 款台灣家庭常用收納箱標籤，自訂名稱、房間與備註，一鍵列印 A4 剪下即貼。">
+  <meta property="og:url" content="https://cs869000-ship-it.github.io/home-inventory-legal/print-labels.html">
+  <meta property="og:image" content="https://cs869000-ship-it.github.io/home-inventory-legal/assets/og-cover.jpg">
+  <meta property="og:image:width" content="1376">
+  <meta property="og:image:height" content="768">
+  <meta property="og:image:alt" content="《家裡東西放哪兒》App 分享封面">
+  <style>
+    :root {
+      --bg: #F7F5F0;
+      --paper: #FFF;
+      --ink: #22201E;
+      --muted: #655950;
+      --orange: #D96B38;
+      --rust: #A63F1A;
+      --peach: #FDF0E9;
+      --border: #E7E1D7;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 1rem/1.6 -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif;
+    }
+
+    .wrap { width: min(100% - 2rem, 62rem); margin-inline: auto; }
+    .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: .3rem 1rem;
+      padding-block: .75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .site-nav strong { font-size: 1.1rem; }
+    .site-nav a { color: var(--rust); padding-block: .6rem; }
+    .hero { padding-block: clamp(1.5rem, 5vw, 3rem) 1.25rem; }
+    h1 { margin: 0; font-size: clamp(1.75rem, 5vw, 3rem); line-height: 1.22; }
+    h1 span {
+      display: block;
+      margin-bottom: .45rem;
+      color: var(--rust);
+      font-size: .55em;
+    }
+
+    .hero p { margin: .85rem 0 0; color: var(--muted); }
+    .promotion {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .75rem 1.5rem;
+      padding: 1rem clamp(1rem, 3vw, 1.5rem);
+      background: var(--peach);
+      border: 1px solid #F2CFB8;
+      border-inline-start: .3rem solid var(--orange);
+      border-radius: 1rem;
+    }
+
+    .promotion p { flex: 1 1 23rem; margin: 0; }
+    .promotion strong { display: block; }
+    main { padding-bottom: 3rem; }
+    .editor { margin-top: 1.5rem; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: .65rem; }
+    .button, .remove {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: .55rem 1rem;
+      border: 1px solid transparent;
+      border-radius: .7rem;
+      font: inherit;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .button-primary { background: var(--orange); color: var(--ink); }
+    .button-secondary { background: var(--paper); border-color: #B2A396; color: var(--ink); }
+    .button:hover:not(:disabled) { box-shadow: 0 0 0 2px var(--rust); }
+    .button:disabled { opacity: .5; cursor: default; }
+    :focus-visible { outline: 3px solid var(--rust); outline-offset: 3px; }
+    .print-help { margin: .6rem 0 1rem; color: var(--muted); font-size: .9rem; }
+    .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
+    .card {
+      min-width: 0;
+      margin: 0;
+      padding: .85rem 1rem 1rem;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: .85rem;
+    }
+
+    .card legend { padding-inline: .4rem; color: var(--rust); font-weight: 750; }
+    .card label { display: block; margin-bottom: .65rem; font-size: .9rem; font-weight: 700; }
+    .card input, .card textarea {
+      display: block;
+      width: 100%;
+      margin-top: .2rem;
+      padding: .5rem .65rem;
+      background: var(--bg);
+      color: var(--ink);
+      border: 1px solid #B2A396;
+      border-radius: .5rem;
+      font: inherit;
+      font-size: 1rem;
+      font-weight: 400;
+    }
+
+    .card input { min-height: 44px; }
+    .card textarea { min-height: 4.25rem; resize: vertical; }
+    .card-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .35rem; }
+    .qr {
+      display: grid;
+      place-content: center;
+      justify-items: center;
+      gap: .25rem;
+      padding: .3rem;
+      background: var(--peach);
+      border: 1px dashed var(--rust);
+      border-radius: .5rem;
+      color: var(--rust);
+      font-size: .75rem;
+      line-height: 1.25;
+      text-align: center;
+    }
+
+    .qr-mark {
+      display: grid;
+      grid-template-columns: repeat(2, .28rem);
+      gap: .12rem;
+      color: inherit;
+    }
+
+    .qr-mark i { width: .28rem; height: .28rem; border: 1.5px solid; border-radius: 1px; }
+    .qr-mark i:last-child { border-radius: 50%; }
+    .remove { padding-inline: .65rem; color: var(--rust); background: transparent; }
+    .remove:hover { background: var(--peach); }
+    .empty { margin: 0; padding: 1rem; border: 1px dashed #B2A396; border-radius: .85rem; }
+    .print-only { display: none; }
+
+    @media (max-width: 42rem) {
+      .cards { grid-template-columns: 1fr; }
+      .toolbar .button { flex: 1 1 auto; }
+    }
+
+    @page { size: A4 portrait; margin: 10mm; }
+    @media print {
+      body { background: #FFF; color: #000; }
+      .screen-only { display: none !important; }
+      .print-only { display: block; }
+      .sheet {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 4mm;
+        break-inside: avoid;
+      }
+
+      .sheet + .sheet { break-before: page; }
+      .print-label {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 27mm;
+        align-items: start;
+        gap: 4mm;
+        height: 63mm;
+        padding: 4mm;
+        border: .35mm dashed #444;
+        break-inside: avoid;
+      }
+
+      .print-label p { margin: 0; overflow-wrap: anywhere; }
+      .label-name { font: 750 14pt/1.2 -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif; }
+      .label-room { padding-top: 1.5mm; font-size: 10.5pt; line-height: 1.2; }
+      .label-note { padding-top: 1.5mm; font-size: 10pt; line-height: 1.3; }
+      .print-label .qr {
+        width: 27mm;
+        height: 27mm;
+        align-self: center;
+        padding: 1mm;
+        background: #FFF;
+        color: #333;
+        border-color: #555;
+        border-radius: 2mm;
+        font-size: 9pt;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="screen-only wrap">
+    <nav class="site-nav" aria-label="網站導覽">
+      <strong>家裡東西放哪兒</strong>
+      <a href="./">← 回到首頁</a>
+    </nav>
+    <main>
+      <header class="hero">
+        <h1><span>年末大掃除免費工具：</span>收納箱分類標籤 A4 列印產生器</h1>
+        <p>直接修改箱子名稱、房間和備註。沿虛線剪下，就能貼到收納箱。</p>
+      </header>
+
+      <aside class="promotion" aria-label="下載 App">
+        <p><strong>想要手機一掃箱外 QR Code 就直接看到箱內所有物品照片＋過期提醒嗎？</strong>免費下載《家裡東西放哪兒》Android 正式版（零伺服器隱私・早鳥 5 折買斷 NT$490）</p>
+        <a class="button button-secondary" href="https://play.google.com/store/apps/details?id=com.csit2002.homeinventory">Google Play 免費下載</a>
+      </aside>
+
+      <section class="editor" aria-label="編輯收納箱標籤">
+        <div class="toolbar">
+          <button class="button button-primary" id="print" type="button" aria-describedby="print-help" disabled>一鍵列印 A4 貼紙版</button>
+          <button class="button button-secondary" id="add" type="button" disabled>＋ 新增卡片</button>
+        </div>
+        <p class="print-help" id="print-help">選擇 A4 直向、100% 比例並關閉頁首及頁尾。到 7-ELEVEN ibon 列印時，先在列印視窗儲存成 PDF。</p>
+        <noscript><p>請啟用 JavaScript 以編輯和列印標籤。</p></noscript>
+        <p class="empty" id="empty" hidden>目前沒有標籤。按「新增卡片」開始編輯。</p>
+        <div class="cards" id="cards"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="print-only" id="print-pages" aria-hidden="true"></div>
+
+  <template id="card-template">
+    <fieldset class="card">
+      <legend></legend>
+      <label>箱子名稱<input name="name" maxlength="24" placeholder="例如：換季衣物"></label>
+      <label>所屬房間<input name="room" maxlength="16" placeholder="例如：主臥室"></label>
+      <label>簡短備註<textarea name="note" maxlength="64" rows="2" placeholder="例如：毛衣、圍巾、厚外套"></textarea></label>
+      <div class="card-footer">
+        <div class="qr">
+          <span class="qr-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span>貼上 App<br>QR Code 貼紙區</span>
+        </div>
+        <button class="remove" type="button">刪除卡片</button>
+      </div>
+    </fieldset>
+  </template>
+
+  <template id="print-template">
+    <article class="print-label">
+      <div>
+        <p class="label-name"></p>
+        <p class="label-room"></p>
+        <p class="label-note"></p>
+      </div>
+    </article>
+  </template>
+
+  <script>
+    const presets = [
+      ['客廳常備藥與急救箱', '客廳', 'OK 繃、紗布、體溫計'],
+      ['電池與充電線材', '客廳', '三號電池、充電線、轉接頭'],
+      ['冬季換季衣物', '主臥室', '毛衣、圍巾、厚外套'],
+      ['五金工具與備用零件', '儲藏室', '螺絲起子、六角扳手、備用螺絲'],
+      ['廚房乾糧與囤貨', '廚房', '米、麵條、罐頭'],
+      ['旅行與防災包', '玄關', '手電筒、雨衣、旅行盥洗包'],
+      ['家電說明書與保固卡', '書房', '保固卡、購買憑證、說明書'],
+      ['文具與雜物備品', '書房', '膠帶、筆芯、便利貼']
+    ];
+
+    const cards = document.querySelector('#cards');
+    const empty = document.querySelector('#empty');
+    const addButton = document.querySelector('#add');
+    const printButton = document.querySelector('#print');
+    const printPages = document.querySelector('#print-pages');
+    const cardTemplate = document.querySelector('#card-template');
+    const printTemplate = document.querySelector('#print-template');
+    const labelsPerSheet = 8;
+
+    function updateCardControls() {
+      Array.from(cards.children).forEach((card, index) => {
+        const number = index + 1;
+        card.querySelector('legend').textContent = `標籤 ${number}`;
+        card.querySelector('.remove').setAttribute('aria-label', `刪除卡片 ${number}`);
+      });
+      empty.hidden = cards.childElementCount > 0;
+      printButton.disabled = !cards.childElementCount;
+    }
+
+    function appendCard([name, room, note]) {
+      const card = cardTemplate.content.firstElementChild.cloneNode(true);
+      card.querySelector('[name="name"]').value = name;
+      card.querySelector('[name="room"]').value = room;
+      card.querySelector('[name="note"]').value = note;
+
+      card.querySelector('.remove').addEventListener('click', () => {
+        const adjacent = card.nextElementSibling || card.previousElementSibling;
+        card.remove();
+        updateCardControls();
+        const focusTarget = adjacent ? adjacent.querySelector('.remove') : addButton;
+        focusTarget.focus();
+      });
+
+      cards.append(card);
+      return card;
+    }
+
+    function preparePrint() {
+      const pages = document.createDocumentFragment();
+      let sheet;
+      Array.from(cards.children).forEach((card, index) => {
+        if (index % labelsPerSheet === 0) {
+          sheet = document.createElement('section');
+          sheet.className = 'sheet';
+          pages.append(sheet);
+        }
+
+        const label = printTemplate.content.firstElementChild.cloneNode(true);
+        const name = card.querySelector('[name="name"]').value.trim();
+        const room = card.querySelector('[name="room"]').value.trim();
+        const note = card.querySelector('[name="note"]').value.trim();
+        label.querySelector('.label-name').textContent = name || '收納箱';
+        label.querySelector('.label-room').textContent = room;
+        label.querySelector('.label-note').textContent = note;
+        label.querySelector('.label-room').hidden = !room;
+        label.querySelector('.label-note').hidden = !note;
+        label.append(card.querySelector('.qr').cloneNode(true));
+        sheet.append(label);
+      });
+      printPages.replaceChildren(pages);
+    }
+
+    presets.forEach(appendCard);
+    updateCardControls();
+    addButton.disabled = false;
+    addButton.addEventListener('click', () => {
+      const card = appendCard(['', '', '']);
+      updateCardControls();
+      card.querySelector('[name="name"]').focus();
+    });
+    window.addEventListener('beforeprint', preparePrint);
+    printButton.addEventListener('click', () => {
+      preparePrint();
+      window.print();
+    });
+  </script>
+</body>
+</html>
