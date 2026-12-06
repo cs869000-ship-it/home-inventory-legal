@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cs869000-ship-it.github.io/home-inventory-legal/sitemap.xml

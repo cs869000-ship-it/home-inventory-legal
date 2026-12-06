@@ -4,150 +4,580 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="0wnpbA2FM1xvJH5Asg_qy-iiHHMsUtzEaYS-ULbYw5Q" />
-  <title>家裡東西放哪兒 — 零伺服器隱私居家收納 App</title>
+  <title>家裡東西放哪兒 — 零伺服器隱私居家收納 App｜QR 貼紙・過期提醒</title>
+  <meta name="description" content="拍一下就記住東西放哪裡！專為台灣家庭與租屋族設計的居家收納 App：零伺服器 100% 隱私保護、QR Code 收納箱貼紙、保存期限與保固本地推播，免費下載試用，支援一次買斷無月費。" />
+  <meta name="keywords" content="家裡東西放哪兒,居家收納,物品管理,收納App,大掃除,QR Code貼紙,精臣標籤機,保存期限提醒,保固提醒,斷捨離,零伺服器,買斷制" />
+  <link rel="icon" type="image/png" href="./assets/favicon.png" />
+
+  <!-- Open Graph / 社群分享預覽卡片 -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta property="og:site_name" content="家裡東西放哪兒" />
+  <meta property="og:title" content="家裡東西放哪兒 — 拍一下 3 秒找東西・零伺服器隱私收納 App" />
+  <meta property="og:description" content="年末大掃除救星！拍照建檔、QR Code 收納箱貼紙一掃看內容、保存期限本地提醒、家庭成員指紋鎖。照片全存本機絕不上傳，上線早鳥 5 折支援永久買斷。" />
+  <meta property="og:url" content="https://cs869000-ship-it.github.io/home-inventory-legal/" />
+  <meta property="og:image" content="https://cs869000-ship-it.github.io/home-inventory-legal/assets/og-cover.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <!-- Twitter / Threads Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="家裡東西放哪兒 — 零伺服器隱私居家收納 App" />
+  <meta name="twitter:description" content="拍照 3 秒找東西、QR 收納箱貼紙、過期與保固提醒，上線早鳥 5 折支援一次買斷零月費。" />
+  <meta name="twitter:image" content="https://cs869000-ship-it.github.io/home-inventory-legal/assets/og-cover.jpg" />
+
+  <!-- SEO 結構化資料 -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "家裡東西放哪兒",
+    "operatingSystem": "ANDROID",
+    "applicationCategory": "LifestyleApplication",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "TWD"
+    },
+    "downloadUrl": "https://play.google.com/store/apps/details?id=com.csit2002.homeinventory",
+    "description": "專為家庭與租屋族打造的 Local-First 零伺服器隱私居家收納 App，支援拍照壓縮建檔、QR Code 收納箱貼紙、保存期限與保固本地推播、家庭成員隱私隔離。"
+  }
+  </script>
+
   <style>
     :root {
       --bg: #F7F5F0;
       --surface: #FFFFFF;
+      --surface-warm: #FAF8F4;
       --border: #E7E1D7;
       --text: #22201E;
       --muted: #6E675F;
       --primary: #D96B38;
+      --primary-dark: #BD5626;
       --primary-soft: #FDF0E9;
       --primary-border: #F2CFB8;
+      --success: #2F7D4E;
+      --success-soft: #ECF7F0;
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.7;
     }
-    .wrap {
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 40px 20px 64px;
-    }
-    .hero {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 32px 24px;
+    .topbar {
+      background: #22201E;
+      color: #F7F5F0;
       text-align: center;
-      box-shadow: 0 4px 16px rgba(34, 32, 30, 0.05);
-    }
-    .badge {
-      display: inline-block;
-      padding: 4px 12px;
-      border-radius: 999px;
-      background: var(--primary-soft);
-      border: 1px solid var(--primary-border);
-      color: #C25928;
+      padding: 8px 16px;
       font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 12px;
+      font-weight: 600;
     }
-    h1 {
-      margin: 0 0 10px;
-      font-size: 28px;
+    .topbar span {
+      color: #F5A375;
     }
-    .subtitle {
-      margin: 0 auto 24px;
-      max-width: 560px;
-      color: var(--muted);
-      font-size: 15px;
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 28px 20px 72px;
     }
-    .features {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-      margin-top: 24px;
-      text-align: left;
-    }
-    .card {
-      background: #FAF8F4;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-    }
-    .card h2 {
-      margin: 0 0 6px;
-      font-size: 16px;
-    }
-    .card p {
-      margin: 0;
-      font-size: 13px;
-      color: var(--muted);
-    }
-    .links {
-      margin-top: 28px;
+    .nav {
       display: flex;
-      justify-content: center;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
       gap: 12px;
       flex-wrap: wrap;
     }
-    .btn {
-      display: inline-block;
-      padding: 10px 18px;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 18px;
+    }
+    .brand img {
+      width: 38px;
+      height: 38px;
       border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(217, 107, 56, 0.25);
+    }
+    .nav-links {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      font-size: 14px;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 40px 28px 36px;
+      text-align: center;
+      box-shadow: 0 8px 28px rgba(34, 32, 30, 0.05);
+    }
+    .badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--primary-dark);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(28px, 5vw, 40px);
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin: 0 auto 24px;
+      max-width: 620px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+    .cta-group {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 12px;
       text-decoration: none;
       font-weight: 700;
-      font-size: 14px;
+      font-size: 15px;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .btn:hover {
+      transform: translateY(-1px);
     }
     .btn-primary {
       background: var(--primary);
       color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(217, 107, 56, 0.3);
+    }
+    .btn-primary:hover {
+      background: var(--primary-dark);
     }
     .btn-outline {
       background: var(--surface);
       color: var(--text);
       border: 1px solid var(--border);
     }
-    footer {
-      margin-top: 28px;
-      text-align: center;
-      font-size: 12px;
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+    .cta-note {
+      font-size: 13px;
       color: var(--muted);
+      margin-bottom: 28px;
+    }
+    .hero-visual {
+      width: 100%;
+      max-width: 760px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      display: block;
+      margin: 0 auto;
+      box-shadow: 0 12px 32px rgba(34, 32, 30, 0.08);
+    }
+
+    section.block {
+      margin-top: 36px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px 26px;
+      box-shadow: 0 4px 16px rgba(34, 32, 30, 0.04);
+    }
+    .section-title {
+      text-align: center;
+      margin: 0 0 8px;
+      font-size: 24px;
+    }
+    .section-sub {
+      text-align: center;
+      margin: 0 0 26px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface-warm);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+    }
+    .card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .price-card {
+      background: var(--surface-warm);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px 20px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .price-card.featured {
+      background: #FFF9F5;
+      border: 2px solid var(--primary);
+      box-shadow: 0 8px 22px rgba(217, 107, 56, 0.12);
+    }
+    .price-tag {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--primary);
+      color: #FFFFFF;
+      margin-bottom: 10px;
+    }
+    .price-tag.soft {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+    .price-card h3 {
+      margin: 0 0 6px;
+      font-size: 18px;
+    }
+    .price-old {
+      font-size: 13px;
+      color: #9A9289;
+      text-decoration: line-through;
+    }
+    .price-main {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text);
+      margin: 2px 0 12px;
+    }
+    .price-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .price-list li {
+      margin-bottom: 8px;
+      padding-left: 20px;
+      position: relative;
+    }
+    .price-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
+    }
+    .faq-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .faq-q {
+      font-weight: 700;
+      font-size: 15px;
+      margin: 0 0 6px;
+    }
+    .faq-a {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .bottom-cta {
+      margin-top: 36px;
+      background: linear-gradient(135deg, #D96B38 0%, #B85020 100%);
+      color: #FFFFFF;
+      border-radius: 22px;
+      padding: 34px 24px;
+      text-align: center;
+    }
+    .bottom-cta h2 {
+      margin: 0 0 8px;
+      font-size: 24px;
+    }
+    .bottom-cta p {
+      margin: 0 auto 20px;
+      max-width: 520px;
+      opacity: 0.92;
+      font-size: 15px;
+    }
+    .btn-white {
+      background: #FFFFFF;
+      color: var(--primary-dark);
+    }
+    .btn-white:hover {
+      background: #FAF8F4;
+    }
+
+    footer {
+      margin-top: 36px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    footer .legal-links {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    footer a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+    footer a:hover {
+      color: var(--primary);
+      text-decoration: underline;
     }
   </style>
 </head>
 <body>
+  <div class="topbar">
+    🎉 正式上架慶祝！<span>上線早鳥 5 折優惠中</span> — 永久買斷只要 NT$490，零廣告、免月費
+  </div>
+
   <main class="wrap">
+    <nav class="nav">
+      <a class="brand" href="./">
+        <img src="./assets/app-icon.png" alt="家裡東西放哪兒 App 圖示" />
+        <span>家裡東西放哪兒</span>
+      </a>
+      <div class="nav-links">
+        <a href="#features">核心特色</a>
+        <a href="#pricing">方案價格</a>
+        <a href="#faq">常見問題</a>
+        <a href="./privacy-policy.html">隱私權政策</a>
+      </div>
+    </nav>
+
     <section class="hero">
-      <div class="badge">Local-First・100% 居家隱私保護</div>
-      <h1>家裡東西放哪兒</h1>
+      <div class="badge">Local-First・100% 居家隱私保護・Android 正式上架</div>
+      <h1>拍一下就記住東西放哪裡<br />3 秒找回你的居家秩序</h1>
       <p class="subtitle">
-        拍一下就記住東西放哪裡！專為家庭與租屋族設計的跨平台居家收納 App，所有照片與資料預設僅存於您的裝置與自有雲端空間。
+        專為台灣家庭與租屋族設計的輕量居家收納 App。所有照片與清單預設僅存於您的手機本機與自有 Google Drive，搭配 <strong>QR Code 收納箱貼紙</strong>與<strong>過期本地提醒</strong>，年末大掃除一次搞定！
       </p>
 
-      <div class="features">
-        <div class="card">
-          <h2>📸 拍照壓縮建檔</h2>
-          <p>一拍即記位置、分類與數量，支援離線包裝文字快填與秒速關鍵字搜尋。</p>
-        </div>
-        <div class="card">
-          <h2>🔒 家庭隱私隔離</h2>
-          <p>支援獨立 PIN 碼與 Face ID／指紋鎖，私人物品與家庭共用空間清楚區隔。</p>
-        </div>
-        <div class="card">
-          <h2>🏷️ QR 收納箱貼紙</h2>
-          <p>一鍵匯出高對比黑白 QR 貼紙，掃一下箱外立即列出箱內全部物品。</p>
-        </div>
-        <div class="card">
-          <h2>⏰ 到期本地提醒</h2>
-          <p>保存期限與保固到期前 7 天與當天由手機本機準時推播，零伺服器成本。</p>
-        </div>
+      <div class="cta-group">
+        <a
+          class="btn btn-primary"
+          href="https://play.google.com/store/apps/details?id=com.csit2002.homeinventory"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          ▶ 前往 Google Play 免費下載
+        </a>
+        <a class="btn btn-outline" href="#pricing">查看早鳥 5 折方案</a>
+      </div>
+      <div class="cta-note">
+        免費下載試用（最多 10 件完整體驗全功能・無廣告）｜iOS 版籌備中
       </div>
 
-      <div class="links">
-        <a class="btn btn-primary" href="./privacy-policy.html">隱私權政策（Privacy Policy）</a>
-        <a class="btn btn-outline" href="./terms.html">服務條款（Terms of Use）</a>
+      <img
+        class="hero-visual"
+        src="./assets/og-cover.jpg"
+        alt="家裡東西放哪兒：掃描收納箱 QR Code 貼紙即刻顯示箱內物品清單"
+      />
+    </section>
+
+    <section id="features" class="block">
+      <h2 class="section-title">為什麼選擇《家裡東西放哪兒》？</h2>
+      <p class="section-sub">不綁昂貴月費、不偷傳家裡照片，把最實用的收納痛點一次解決</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>🏷️ QR Code 收納箱貼紙（相容藍牙標籤機）</h3>
+          <p>一鍵匯出高對比黑白 QR 貼紙，支援精臣等迷你熱感標籤機。貼在箱外後不用再搬下來拆封，手機一掃立刻列出箱內全部物品與照片。</p>
+        </div>
+        <div class="card">
+          <h3>🔒 100% 零伺服器隱私（Local-First）</h3>
+          <p>所有照片與清單皆儲存在手機本機 SQLite 資料庫與您自有的個人雲端，絕不經過開發者伺服器，徹底保護居家空間隱私。</p>
+        </div>
+        <div class="card">
+          <h3>👨‍👩‍👧‍👦 家庭成員隱私隔離 ＋ 共用空間</h3>
+          <p>支援獨立 4 位數 PIN 碼與啟動自動指紋／臉部辨識解鎖。私人物品互不干擾，家庭共用物品全家跨裝置即時查得到。</p>
+        </div>
+        <div class="card">
+          <h3>⏰ 保存期限與家電保固本地推播</h3>
+          <p>常備藥、防災包、囤貨食品與家電保固，到期前 7 天與當天由手機本機準時提醒，不再放到過期浪費錢。</p>
+        </div>
       </div>
     </section>
 
+    <section class="block">
+      <h2 class="section-title">3 步驟完成年末大掃除建檔</h2>
+      <p class="section-sub">不用繁瑣填表，整理完就能享受「想到什麼 3 秒找到」的爽快感</p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="step-num">1</div>
+          <h3>隨手拍照壓縮建檔</h3>
+          <p>拍下物品或抽屜位置，內建離線文字快填，快速帶入分類、數量與有效期限。</p>
+        </div>
+        <div class="card">
+          <div class="step-num">2</div>
+          <h3>列印箱外 QR 貼紙</h3>
+          <p>為每個收納箱產出專屬黑白 QR Code，用標籤機或一般印表機印出貼上。</p>
+        </div>
+        <div class="card">
+          <div class="step-num">3</div>
+          <h3>關鍵字搜尋或掃碼定位</h3>
+          <p>搜尋「電池」「轉接頭」秒定位房間抽屜，或直接掃箱外 QR 貼紙看內容物。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="block">
+      <h2 class="section-title">透明定價・上線早鳥 5 折</h2>
+      <p class="section-sub">先免費完整體驗，覺得順手再自由選擇一次買斷或年繳方案，絕無強制訂閱與蓋板廣告</p>
+
+      <div class="grid-3">
+        <div class="price-card">
+          <span class="price-tag soft">免費體驗</span>
+          <h3>免費版</h3>
+          <div class="price-main">NT$0</div>
+          <ul class="price-list">
+            <li>最多 10 件物品完整建檔</li>
+            <li>完整體驗拍照壓縮與離線快填</li>
+            <li>QR Code 收納箱貼紙產生與掃描</li>
+            <li>保存期限／保固本地推播</li>
+            <li>零廣告、本機隱私保護</li>
+          </ul>
+        </div>
+
+        <div class="price-card featured">
+          <span class="price-tag">早鳥 5 折・最推無月費</span>
+          <h3>永久買斷版</h3>
+          <div class="price-old">原價 NT$990</div>
+          <div class="price-main">NT$490 <span style="font-size:14px;font-weight:600;color:#6E675F;">一次付費</span></div>
+          <ul class="price-list">
+            <li>永久解鎖無限物品數量</li>
+            <li>永久使用 QR 收納箱貼紙與掃描</li>
+            <li>永久使用到期本地推播提醒</li>
+            <li>個人本機與檔案／雲端備份還原</li>
+            <li>零伺服器、終身無任何月費</li>
+          </ul>
+        </div>
+
+        <div class="price-card">
+          <span class="price-tag">早鳥 5 折・全家共用</span>
+          <h3>個人 Pro / 家庭共享</h3>
+          <div class="price-old">原價 NT$590～1,190／年</div>
+          <div class="price-main">NT$290 <span style="font-size:14px;font-weight:600;color:#6E675F;">起／年</span></div>
+          <ul class="price-list">
+            <li>個人 Pro：NT$290／年（約 NT$24／月）</li>
+            <li>家庭共享：NT$590／年（最多 5 位家人）</li>
+            <li>跨裝置 Google Drive 共用資料夾同步</li>
+            <li>家庭成員 PIN／指紋隱私隔離</li>
+            <li>隨時可於 Google Play 自由取消</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="block">
+      <h2 class="section-title">常見問題 FAQ</h2>
+      <div class="faq-item">
+        <p class="faq-q">Q1：我拍的家裡物品照片會上傳到開發者的伺服器嗎？</p>
+        <p class="faq-a">不會！《家裡東西放哪兒》採用 Local-First 零伺服器架構，所有照片與資料庫預設僅存於您的手機本機。若您啟用雲端備份或家庭同步，也是直接存放在您自己帳號下的 Google Drive 資料夾，開發者無法存取您的任何居家照片。</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Q2：QR Code 收納箱貼紙一定要買特定牌子的標籤機嗎？</p>
+        <p class="faq-a">不需要！App 匯出的是標準高對比黑白 QR Code 圖檔，無論您使用精臣（Niimbot）、各品牌藍牙熱感標籤機，或是直接用家裡／超商印表機印在 A4 紙上剪下來貼，手機鏡頭都能秒速掃描。</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Q3：請問會有 iOS（iPhone）版本嗎？</p>
+        <p class="faq-a">有的！目前 Android 正式版已於 Google Play 率先上線，iOS 版本已排入下一階段上架計畫，敬請期待。</p>
+      </div>
+    </section>
+
+    <section class="bottom-cta">
+      <h2>準備好告別翻箱倒櫃了嗎？</h2>
+      <p>現在就趁年末大掃除免費下載《家裡東西放哪兒》，讓每一樣物品都有自己的專屬位置。</p>
+      <a
+        class="btn btn-white"
+        href="https://play.google.com/store/apps/details?id=com.csit2002.homeinventory"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        ▶ 立即前往 Google Play 下載
+      </a>
+    </section>
+
     <footer>
-      © 2026 家裡東西放哪兒（home-inventory-app）
+      <div class="legal-links">
+        <a href="./privacy-policy.html">隱私權政策（Privacy Policy）</a>
+        <a href="./terms.html">服務條款（Terms of Use）</a>
+        <a href="https://play.google.com/store/apps/details?id=com.csit2002.homeinventory" target="_blank" rel="noopener noreferrer">Google Play 商店頁</a>
+      </div>
+      <div>© 2026 家裡東西放哪兒（home-inventory-app）・台灣獨立開發</div>
     </footer>
   </main>
 </body>
