@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>精臣標籤機印 QR Code 收納箱貼紙教學｜免拆箱 3 秒找物 — 家裡東西放哪兒</title>
+  <meta
+    name="description"
+    content="家裡收納箱疊起來永遠忘記裡面裝什麼？教你用精臣藍牙標籤機或免費 A4 印表機印出 QR Code 收納箱貼紙，手機一掃 3 秒看箱內照片與清單，零伺服器 100% 居家隱私保護。"
+  />
+  <meta name="theme-color" content="#D96B38" />
+  <link rel="canonical" href="https://cs869000-ship-it.github.io/home-inventory-legal/qr-label-guide.html" />
+  <link rel="icon" type="image/png" href="./assets/favicon.png" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="精臣標籤機印 QR Code 收納箱貼紙教學｜免拆箱 3 秒找物" />
+  <meta
+    property="og:description"
+    content="用手機一掃收納箱外貼紙，直接列出箱內所有物品照片與過期日！相容精臣熱感標籤機與免費 A4 列印工具。"
+  />
+  <meta property="og:image" content="https://cs869000-ship-it.github.io/home-inventory-legal/assets/og-cover.jpg" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "HowTo",
+      "name": "如何用精臣標籤機或 A4 印表機製作 QR Code 收納箱貼紙",
+      "description": "搭配《家裡東西放哪兒》App，在 3 分鐘內幫家中收納箱貼上 QR Code 貼紙，手機一掃免拆箱即可查看箱內物品與照片。",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "建立收納箱容器",
+          "text": "打開《家裡東西放哪兒》App 切換至「掃描 QR」分頁，新增收納箱名稱與房間位置（例如：儲藏室 A 箱）。"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "匯出黑白高對比 QR Code 圖檔",
+          "text": "點選「檢視 QR 貼紙」匯出高對比黑白 QR 圖檔，透過精臣（Niimbot）等藍牙標籤機 App 匯入圖片列印，或直接使用官網免費 A4 標籤列印工具。"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "拍照建檔並綁定收納箱",
+          "text": "將換季衣物、常備藥、五金工具拍照建檔時選擇對應的收納箱，之後只要掃描箱外貼紙即可秒列箱內全部物品。"
+        }
+      ]
+    }
+  </script>
+  <style>
+    :root {
+      --bg: #f7f5f0;
+      --surface: #ffffff;
+      --surface-soft: #faf8f4;
+      --border: #e7e1d7;
+      --text: #22201e;
+      --text-muted: #6e675f;
+      --primary: #d96b38;
+      --primary-hover: #c25928;
+      --primary-soft: #fdf0e9;
+      --primary-border: #f2cfb8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+    }
+    .nav-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 16px;
+    }
+    .brand img {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 14px;
+      font-size: 14px;
+    }
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .nav-links a:hover { color: var(--primary); }
+    main {
+      max-width: 860px;
+      margin: 28px auto 60px;
+      padding: 0 20px;
+    }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary-hover);
+      border: 1px solid var(--primary-border);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(24px, 4vw, 32px);
+      line-height: 1.35;
+    }
+    .lead {
+      color: var(--text-muted);
+      margin: 0 0 20px;
+      font-size: 15px;
+    }
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      padding: 12px 20px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary {
+      background: var(--primary-soft);
+      color: var(--primary-hover);
+      border: 1px solid var(--primary-border);
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-size: 20px;
+      color: var(--text);
+    }
+    h3 {
+      margin: 18px 0 8px;
+      font-size: 16px;
+      color: var(--primary-hover);
+    }
+    ul, ol {
+      padding-left: 20px;
+      margin: 8px 0 0;
+    }
+    li { margin-bottom: 8px; }
+    .tip {
+      background: var(--surface-soft);
+      border-left: 4px solid var(--primary);
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin-top: 14px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13px;
+      margin-top: 36px;
+    }
+    footer a { color: var(--text-muted); margin: 0 8px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <a class="brand" href="./index.html">
+        <img src="./assets/app-icon.png" alt="家裡東西放哪兒" />
+        <span>家裡東西放哪兒</span>
+      </a>
+      <nav class="nav-links">
+        <a href="./index.html">產品介紹</a>
+        <a href="./print-labels.html">免費 A4 標籤工具</a>
+        <a href="https://play.google.com/store/apps/details?id=com.csit2002.homeinventory" target="_blank" rel="noopener noreferrer">下載 App</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="badge">年末大掃除・收納攻略</span>
+      <h1>精臣標籤機印 QR Code 收納箱貼紙教學：免拆箱 3 秒找東西</h1>
+      <p class="lead">
+        手寫「冬季衣物」「雜物箱 1」過半年還是忘記裡面裝什麼？只要把實體收納箱貼上 QR Code 貼紙，手機鏡頭一掃就能直接列出箱內所有物品照片、數量與保存期限，完全不用搬下來翻箱倒櫃！
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.csit2002.homeinventory" target="_blank" rel="noopener noreferrer">
+          ▶ 免費下載《家裡東西放哪兒》Android 版
+        </a>
+        <a class="btn btn-secondary" href="./print-labels.html">
+          🖨️ 免安裝！免費 A4 收納箱標籤列印工具
+        </a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>3 步驟完成 QR Code 收納箱系統</h2>
+      <h3>Step 1：在 App 內建立實體收納箱</h3>
+      <p>打開《家裡東西放哪兒》切換到底部「掃描 QR」分頁，點選新增收納箱，輸入箱子名稱（例如：<code>儲藏室 A 箱</code>、<code>床底換季盒 2 號</code>）與擺放位置。</p>
+
+      <h3>Step 2：用精臣藍牙標籤機（或家裡 A4 印表機）印出貼紙</h3>
+      <ul>
+        <li><strong>精臣（Niimbot）等熱感應標籤機</strong>：在 App 點「檢視 QR 貼紙」匯出高對比黑白圖檔，開啟標籤機 App 匯入圖片直接列印（建議貼紙尺寸 40×30mm 或 50×30mm 以上，掃描最穩）。</li>
+        <li><strong>沒有標籤機也能用</strong>：直接使用我們提供的 <a href="./print-labels.html">免費 A4 收納箱標籤列印工具</a>，排版後印在一般 A4 紙上剪下來用透明膠帶貼箱外即可。</li>
+      </ul>
+
+      <h3>Step 3：拍照建檔時順手綁定箱子</h3>
+      <p>每次收進常備藥、充電電池、工具五金或換季冬被時，拍張照並選擇放入哪一個收納箱。之後想找東西時，可以打關鍵字 3 秒搜尋，也可以直接掃箱外貼紙查看箱內清單！</p>
+
+      <div class="tip">
+        💡 <strong>隱私與離線保證</strong>：《家裡東西放哪兒》採 100% 零伺服器 Local-First 架構，所有家裡照片與清單都只存在你自己的手機裡，地下室沒訊號也能照常掃描找物，無廣告、免費版即可體驗全部核心功能！
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>最推薦貼 QR 貼紙的 5 個居家區域</h2>
+      <ol>
+        <li><strong>儲藏室／陽台疊放紙箱</strong>：換季棉被、電風扇零件、露營用品，不用搬重箱就能確認內容物。</li>
+        <li><strong>常備藥與防災緊急避難包</strong>：搭配 App 內建「保存期限本機推播」，過期前 7 天自動提醒補貨。</li>
+        <li><strong>五金工具與 3C 線材盒</strong>：電池、轉接頭、螺絲起子不再重複購買。</li>
+        <li><strong>衣櫃頂層換季收納袋</strong>：羽絨衣、毛衣、圍巾一眼看照片最直覺。</li>
+        <li><strong>家電說明書與保固卡資料夾</strong>：設定保固到期提醒，家電故障不用翻箱找單據。</li>
+      </ol>
+    </section>
+
+    <footer>
+      <div>
+        <a href="./index.html">回首頁</a>
+        <a href="./print-labels.html">免費 A4 標籤工具</a>
+        <a href="./privacy-policy.html">隱私權政策</a>
+        <a href="./terms.html">服務條款</a>
+      </div>
+      <p>© 2026 家裡東西放哪兒（home-inventory-app）</p>
+    </footer>
+  </main>
+</body>
+</html>
