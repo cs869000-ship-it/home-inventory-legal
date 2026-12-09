@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 年末大掃除＋常備藥＆防災包過期檢查清單（免費互動檢核表）｜家裡東西放哪兒</title>
+  <meta name="description" content="免費免安裝 2026 年末大掃除互動檢查清單！一次盤點家庭常備藥、地震防災包、換季收納箱與家電保固濾心，支援自動儲存進度與一鍵 A4 列印，搭配《家裡東西放哪兒》App 拍照建檔＋過期前 7 天自動提醒。" />
+  <meta name="keywords" content="年末大掃除清單,防災包清單,常備藥過期,居家收納清單,過期提醒App,家裡東西放哪兒,斷捨離檢核表,QR Code收納" />
+  <link rel="icon" type="image/png" href="./assets/favicon.png" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta property="og:site_name" content="家裡東西放哪兒" />
+  <meta property="og:title" content="2026 年末大掃除＋常備藥＆防災包過期檢查清單（免費互動版）" />
+  <meta property="og:description" content="20 項台灣家庭必查過期與收納清單，點一下自動記進度、支援一鍵列印，整理完再也不怕明年忘記放哪裡！" />
+  <meta property="og:url" content="https://cs869000-ship-it.github.io/home-inventory-legal/expiry-checklist.html" />
+  <meta property="og:image" content="https://cs869000-ship-it.github.io/home-inventory-legal/assets/og-cover.jpg" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "2026 年末大掃除＋常備藥＆防災包過期檢查清單",
+    "description": "免費互動式台灣家庭年末大掃除與過期物品盤點清單，涵蓋常備藥、防災包、儲藏室收納箱與家電保固耗材。",
+    "url": "https://cs869000-ship-it.github.io/home-inventory-legal/expiry-checklist.html"
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #F7F5F0;
+      --surface: #FFFFFF;
+      --surface-warm: #FAF8F4;
+      --border: #E7E1D7;
+      --text: #22201E;
+      --muted: #6E675F;
+      --primary: #D96B38;
+      --primary-dark: #BD5626;
+      --primary-soft: #FDF0E9;
+      --primary-border: #F2CFB8;
+      --success: #2F7D4E;
+      --success-soft: #ECF7F0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 24px 18px 64px;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 17px;
+    }
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 14px;
+      font-size: 14px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .nav-links a:hover { color: var(--primary); }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px 24px;
+      box-shadow: 0 6px 22px rgba(34, 32, 30, 0.05);
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--primary-dark);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(22px, 4vw, 30px);
+      line-height: 1.3;
+    }
+    .subtitle {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .progress-box {
+      background: var(--surface-warm);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+    }
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .progress-text {
+      font-weight: 800;
+      font-size: 15px;
+    }
+    .progress-bar-bg {
+      height: 12px;
+      border-radius: 999px;
+      background: #E9E2D8;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #D96B38, #E88A5A);
+      border-radius: 999px;
+      transition: width 0.2s ease;
+    }
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      font-family: inherit;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary-dark); }
+
+    .cta-banner {
+      margin-top: 18px;
+      background: #FFF7F2;
+      border: 1px solid var(--primary-border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 14px;
+    }
+    .cta-banner strong { color: var(--primary-dark); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 16px;
+      margin-top: 22px;
+    }
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 3px 12px rgba(34, 32, 30, 0.03);
+    }
+    .section-card h2 {
+      margin: 0 0 12px;
+      font-size: 18px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .check-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 6px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+    .check-item:hover { background: var(--surface-warm); }
+    .check-item input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .item-title {
+      font-weight: 700;
+      font-size: 14px;
+      display: block;
+    }
+    .item-tip {
+      font-size: 12px;
+      color: var(--muted);
+      display: block;
+    }
+    .check-item.done .item-title {
+      text-decoration: line-through;
+      color: #9A9289;
+    }
+
+    .bottom-cta {
+      margin-top: 28px;
+      background: linear-gradient(135deg, #D96B38 0%, #B85020 100%);
+      color: #FFFFFF;
+      border-radius: 20px;
+      padding: 28px 22px;
+      text-align: center;
+    }
+    .bottom-cta h2 { margin: 0 0 8px; font-size: 22px; }
+    .bottom-cta p {
+      margin: 0 auto 18px;
+      max-width: 560px;
+      opacity: 0.94;
+      font-size: 14px;
+    }
+    .btn-white { background: #FFFFFF; color: var(--primary-dark); }
+    .btn-white:hover { background: #FAF8F4; }
+
+    footer {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    footer a { color: var(--muted); text-decoration: none; margin: 0 8px; }
+    footer a:hover { color: var(--primary); }
+
+    @media print {
+      body { background: #FFFFFF; }
+      .nav, .toolbar, .cta-banner, .bottom-cta, footer { display: none !important; }
+      .wrap { max-width: 100%; padding: 0; }
+      .hero, .section-card { box-shadow: none; border: 1px solid #CCC; break-inside: avoid; }
+      .grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <nav class="nav">
+      <a class="brand" href="./">
+        <img src="./assets/app-icon.png" alt="家裡東西放哪兒" />
+        <span>家裡東西放哪兒</span>
+      </a>
+      <div class="nav-links">
+        <a href="./">產品首頁</a>
+        <a href="./print-labels.html">免費 A4 標籤工具</a>
+        <a href="./qr-label-guide.html">精臣 QR 貼紙教學</a>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="badge">2026 年末大掃除必備・免費互動檢核表</div>
+      <h1>常備藥・防災包・儲藏室過期檢查清單</h1>
+      <p class="subtitle">
+        整理家裡最怕「收完忘記放哪、東西放到過期才發現」。直接點選打勾即可在手機／電腦自動記住進度，也可以一鍵印成 A4 紙本全家一起盤點！
+      </p>
+
+      <div class="progress-box">
+        <div class="progress-head">
+          <span class="progress-text" id="progressText">已完成 0 / 20 項（0%）</span>
+          <span style="font-size:12px;color:#6E675F;">進度自動儲存在您的瀏覽器，不傳伺服器</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progressFill"></div>
+        </div>
+        <div class="toolbar">
+          <button type="button" class="btn btn-primary" onclick="window.print()">🖨️ 一鍵列印 A4 檢查表</button>
+          <a class="btn btn-outline" href="./print-labels.html">🏷️ 前往免費 A4 收納箱標籤工具</a>
+          <button type="button" class="btn btn-outline" id="resetBtn">↺ 重置勾選</button>
+        </div>
+      </div>
+
+      <div class="cta-banner">
+        <div>
+          <strong>整理完怕明年又忘記放哪裡或放到過期？</strong><br />
+          用《家裡東西放哪兒》拍照建檔＋貼箱外 QR 貼紙，到期前 7 天手機本機自動提醒（零伺服器隱私・免費試用）。
+        </div>
+        <a
+          class="btn btn-primary"
+          href="https://play.google.com/store/apps/details?id=com.csit2002.homeinventory"
+          target="_blank"
+          rel="noopener noreferrer"
+        >▶ Google Play 免費下載</a>
+      </div>
+    </section>
+
+    <div class="grid" id="checklistGrid"></div>
+
+    <section class="bottom-cta">
+      <h2>今年大掃除完，讓每個收納箱都會自己說話 📦</h2>
+      <p>
+        Android 正式版《家裡東西放哪兒》免費版即可體驗全部核心功能（無廣告），上線早鳥 5 折支援「永久買斷 NT$490」零月費，拍照 3 秒找東西＋過期本地提醒一次搞定！
+      </p>
+      <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+        <a
+          class="btn btn-white"
+          href="https://play.google.com/store/apps/details?id=com.csit2002.homeinventory"
+          target="_blank"
+          rel="noopener noreferrer"
+        >▶ 前往 Google Play 免費下載</a>
+        <a class="btn btn-outline" style="background:transparent;color:#FFF;border-color:rgba(255,255,255,0.6);" href="./print-labels.html">免費列印 A4 收納箱標籤</a>
+      </div>
+    </section>
+
+    <footer>
+      <a href="./">產品首頁</a>
+      <a href="./print-labels.html">免費標籤列印</a>
+      <a href="./privacy-policy.html">隱私權政策</a>
+      <a href="./terms.html">服務條款</a>
+      <div style="margin-top:8px;">© 2026 家裡東西放哪兒（home-inventory-app）・台灣獨立開發</div>
+    </footer>
+  </main>
+
+  <script>
+    const STORAGE_KEY = 'home_inventory_expiry_checklist_v1';
+    const SECTIONS = [
+      {
+        title: '💊 家庭常備藥＆急救箱',
+        items: [
+          { id: 'med-1', title: '感冒藥、退燒止痛藥與腸胃藥', tip: '檢查鋁箔排包裝效期，過期藥品請依規範回收' },
+          { id: 'med-2', title: '眼藥水、外傷藥膏與優碘／酒精棉片', tip: '眼藥水開封超過 1 個月建議直接汰換' },
+          { id: 'med-3', title: 'OK 繃、紗布、透氣膠帶與生理食鹽水', tip: '確認滅菌包裝是否受潮破損或過期' },
+          { id: 'med-4', title: '耳溫槍／血壓計電池與備用電池', tip: '避免電池漏液損壞儀器，順手記錄電池存放抽屜' },
+          { id: 'med-5', title: '保健食品與維他命（魚油、益生菌等）', tip: '檢查受潮結塊與有效期限，設定到期前 7 天提醒' }
+        ]
+      },
+      {
+        title: '🎒 地震防災包定期換新',
+        items: [
+          { id: 'kit-1', title: '瓶裝飲用水（每人至少 3 日份）', tip: '每半年輪替喝掉補新水，順便記錄最新到期日' },
+          { id: 'kit-2', title: '防災乾糧、能量棒、罐頭與沖泡食品', tip: '採「滾動式儲備」，快到期前先吃掉再補新貨' },
+          { id: 'kit-3', title: '行動電源電量與手電筒電池', tip: '補滿電量並測試手電筒亮度正常' },
+          { id: 'kit-4', title: '哨子、保暖鋁箔毯、雨衣與濕紙巾', tip: '確認濕紙巾未乾涸、雨衣包裝完好' },
+          { id: 'kit-5', title: '備用現金（零錢）、證件影本與常用處方備藥', tip: '檢查聯絡資訊與緊急集合點紙條是否最新' }
+        ]
+      },
+      {
+        title: '🏠 年末儲藏室＆換季收納箱',
+        items: [
+          { id: 'box-1', title: '不透明收納箱全面貼上分類標籤或 QR 貼紙', tip: '拍照建檔＋貼箱外 QR，明年免搬箱拆封一掃就看內容' },
+          { id: 'box-2', title: '廚房乾貨、調味料、油品與冷凍庫深處存貨', tip: '清出過期調味粉與遺忘的囤貨食品' },
+          { id: 'box-3', title: '暖暖包、除濕盒、防蚊液與防曬乳', tip: '季節性消耗品最容易買重複，先盤點剩餘數量' },
+          { id: 'box-4', title: '五金工具、延長線、轉接頭與備用線材', tip: '統一集中一箱並拍照建檔，終結找不到轉接頭' },
+          { id: 'box-5', title: '換季棉被、厚外套與行李箱配件', tip: '記錄各箱放了哪些冬季衣物，避免隔年重複買' }
+        ]
+      },
+      {
+        title: '🔌 家電保固卡與濾心耗材',
+        items: [
+          { id: 'app-1', title: '大型家電保固卡與發票拍照歸檔', tip: '設定保固到期前提醒，出問題不怕過保才發現' },
+          { id: 'app-2', title: '淨水器／濾水壺濾心庫存與更換日', tip: '記錄備用濾心存放位置與下次更換日期' },
+          { id: 'app-3', title: '空氣清淨機 HEPA 濾網與除濕機濾網', tip: '順手確認備品型號，避免網購買錯規格' },
+          { id: 'app-4', title: '廚房滅火器與住宅用火災警報器', tip: '檢查壓力錶指針與電池電量測試' },
+          { id: 'app-5', title: '化妝品、保養品與開封超過一年的試用包', tip: '拍照清點庫存，優先消耗快到期保養品' }
+        ]
+      }
+    ];
+
+    let state = {};
+    try {
+      state = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    } catch {
+      state = {};
+    }
+
+    const totalCount = SECTIONS.reduce((sum, s) => sum + s.items.length, 0);
+    const gridEl = document.getElementById('checklistGrid');
+    const progressTextEl = document.getElementById('progressText');
+    const progressFillEl = document.getElementById('progressFill');
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {}
+    }
+
+    function updateProgress() {
+      const done = Object.values(state).filter(Boolean).length;
+      const pct = Math.round((done / totalCount) * 100);
+      progressTextEl.textContent = `已完成 ${done} / ${totalCount} 項（${pct}%）`;
+      progressFillEl.style.width = `${pct}%`;
+    }
+
+    function render() {
+      gridEl.innerHTML = '';
+      SECTIONS.forEach((section) => {
+        const card = document.createElement('section');
+        card.className = 'section-card';
+        const h2 = document.createElement('h2');
+        h2.textContent = section.title;
+        card.appendChild(h2);
+
+        const ul = document.createElement('ul');
+        ul.className = 'check-list';
+        section.items.forEach((item) => {
+          const li = document.createElement('li');
+          const label = document.createElement('label');
+          label.className = 'check-item' + (state[item.id] ? ' done' : '');
+
+          const cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.checked = Boolean(state[item.id]);
+          cb.addEventListener('change', () => {
+            state[item.id] = cb.checked;
+            label.classList.toggle('done', cb.checked);
+            saveState();
+            updateProgress();
+          });
+
+          const textWrap = document.createElement('span');
+          const title = document.createElement('span');
+          title.className = 'item-title';
+          title.textContent = item.title;
+          const tip = document.createElement('span');
+          tip.className = 'item-tip';
+          tip.textContent = item.tip;
+
+          textWrap.appendChild(title);
+          textWrap.appendChild(tip);
+          label.appendChild(cb);
+          label.appendChild(textWrap);
+          li.appendChild(label);
+          ul.appendChild(li);
+        });
+
+        card.appendChild(ul);
+        gridEl.appendChild(card);
+      });
+      updateProgress();
+    }
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      state = {};
+      saveState();
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
